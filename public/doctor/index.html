@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doctor console · QueuePulse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="./doctor.css">
+  <!-- Bare imports used by our modules and by the KeshavSoft packages, served from node_modules via /vendor -->
+  <script type="importmap">
+  {
+    "imports": {
+      "@keshavsoft/json-to-dom": "/vendor/json-to-dom/index.js",
+      "@keshavsoft/json-to-tag": "/vendor/json-to-tag/index.js",
+      "spec-to-dom": "/vendor/spec-to-dom/index.js",
+      "json-traversal": "/vendor/json-traversal/index.js",
+      "dom-primitive-bindings": "/vendor/dom-primitive-bindings/v7/index.js",
+      "ws-primitive-bindings": "/vendor/ws-primitive-bindings/index.js"
+    }
+  }
+  </script>
+  <script type="module" src="./index.js"></script>
+</head>
+<body>
+  <div id="doctor-app" class="qp-page">
+    <header class="qp-topbar">
+      <a class="qp-brand" href="/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l3-8 6 16 3-8h4"/></svg>
+        <span>Queue<b>Pulse</b></span>
+      </a>
+      <div class="qp-topbar-right">
+        <span id="display-count" class="qp-muted">0 displays listening</span>
+        <span id="live-status" class="qp-status" role="status">Connecting…</span>
+        <a class="qp-btn qp-btn-ghost qp-btn-sm" href="/display/" target="_blank" rel="noopener">Open display ↗</a>
+      </div>
+    </header>
+
+    <main class="qp-main">
+      <div class="qp-heading">
+        <h1>Doctor console</h1>
+        <p class="qp-muted">Register patients, call them in, and track today's queue. Every change is saved to <code>data/appointments.json</code>.</p>
+      </div>
+
+      <section id="stats" aria-label="Today at a glance"></section>
+
+      <div class="qp-grid">
+        <section class="qp-card">
+          <h2 id="form-title">Register patient</h2>
+          <form id="patient-form" novalidate>
+            <label for="patient-name">Patient name</label>
+            <input id="patient-name" name="name" autocomplete="off" placeholder="e.g. Ravi Kumar" maxlength="60" required>
+            <small class="qp-field-error" data-error-for="name"></small>
+
+            <label for="patient-mobile">Mobile number</label>
+            <input id="patient-mobile" name="mobile" inputmode="tel" autocomplete="off" placeholder="10 digit mobile" maxlength="16" required>
+            <small class="qp-field-error" data-error-for="mobile"></small>
+
+            <div class="qp-form-actions">
+              <button id="form-submit" class="qp-btn" type="submit">Register &amp; issue token</button>
+              <button id="cancel-edit" class="qp-btn qp-btn-ghost qp-hidden" type="button">Cancel</button>
+            </div>
+          </form>
+          <div id="slip" aria-live="polite"></div>
+        </section>
+
+        <section class="qp-card">
+          <div class="qp-card-head">
+            <h2>Today's appointments</h2>
+            <button id="call-next" class="qp-btn" type="button" disabled>Call next ▶</button>
+          </div>
+          <div class="qp-toolbar">
+            <div id="tabs"></div>
+            <label class="qp-sr" for="search">Search appointments</label>
+            <input id="search" type="search" placeholder="Search name, mobile or token">
+          </div>
+          <div id="appointments" class="qp-table-wrap"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="qp-footer qp-muted">
+      QueuePulse · built with KeshavSoft json-api-builder, json-to-dom, dom-primitive-bindings and ws-primitive-bindings · Built by Prerna Khobragade
+    </footer>
+  </div>
+  <div id="toasts" class="qp-toasts" aria-live="polite"></div>
+</body>
+</html>

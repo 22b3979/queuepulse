@@ -1,0 +1,12 @@
+[
+  { "event": "submit", "selector": "#patient-form", "action": "submitPatient" },
+  { "event": "click", "selector": "#cancel-edit", "action": "cancelEdit" },
+  { "event": "click", "selector": "#call-next", "action": "callNext" },
+  { "event": "click", "selector": "[data-act='call']", "action": "callPatient" },
+  { "event": "click", "selector": "[data-act='recall']", "action": "recallPatient" },
+  { "event": "click", "selector": "[data-act='complete']", "action": "completePatient" },
+  { "event": "click", "selector": "[data-act='edit']", "action": "editPatient" },
+  { "event": "click", "selector": "[data-act='remove']", "action": "removePatient" },
+  { "event": "click", "selector": "[data-filter]", "action": "setFilter" },
+  { "event": "input", "selector": "#search", "action": "search" }
+]

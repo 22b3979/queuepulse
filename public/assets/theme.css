@@ -1,0 +1,63 @@
+/* QueuePulse theme. Same palette as TransitPulse (Task 3): transit teal + amber on a soft blue page. */
+:root {
+  --qp-teal: #0e7490;
+  --qp-teal-dark: #0b5c72;
+  --qp-teal-soft: rgba(14, 116, 144, .1);
+  --qp-amber: #f59e0b;
+  --qp-green: #16a34a;
+  --qp-red: #dc2626;
+  --qp-violet: #7c3aed;
+  --qp-page: #f2f7ff;
+  --qp-card: #ffffff;
+  --qp-text: #25396f;
+  --qp-muted: #7c8db5;
+  --qp-border: #dce7f1;
+  --qp-radius: .7rem;
+  --qp-shadow: 0 .25rem 1.25rem rgba(37, 57, 111, .07);
+  --qp-font: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--qp-font); background: var(--qp-page); color: var(--qp-text); }
+button, input { font: inherit; }
+.qp-hidden { display: none !important; }
+.qp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* Brand mark: icon in teal, second word in amber (same as Transit*Pulse*) */
+.qp-brand { display: inline-flex; align-items: center; gap: .5rem; font-size: 1.45rem; font-weight: 700; color: inherit; text-decoration: none; }
+.qp-brand svg { width: 1.7rem; height: 1.7rem; color: var(--qp-teal); }
+.qp-brand b { color: var(--qp-amber); }
+
+/* Live status pill */
+.qp-status { display: inline-flex; align-items: center; gap: .45rem; padding: .3rem .75rem; border-radius: 999px; font-size: .8rem; font-weight: 700; background: var(--qp-card); border: 1px solid var(--qp-border); color: var(--qp-amber); }
+.qp-status::before { content: ""; width: .55rem; height: .55rem; border-radius: 50%; background: currentColor; animation: qp-pulse 1.6s infinite; }
+.qp-status.is-live { color: var(--qp-green); }
+@keyframes qp-pulse {
+  0% { box-shadow: 0 0 0 0 currentColor; }
+  70% { box-shadow: 0 0 0 .45rem transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+/* Cards, buttons, badges */
+.qp-card { background: var(--qp-card); border-radius: var(--qp-radius); box-shadow: var(--qp-shadow); padding: 1.4rem; }
+.qp-card h2 { margin: 0 0 1rem; font-size: 1.1rem; }
+.qp-btn { display: inline-flex; align-items: center; justify-content: center; gap: .35rem; border: 1px solid transparent; border-radius: .5rem; padding: .5rem 1rem; font-weight: 700; cursor: pointer; white-space: nowrap; background: var(--qp-teal); color: #fff; transition: background .15s, transform .05s; text-decoration: none; }
+.qp-btn:hover { background: var(--qp-teal-dark); }
+.qp-btn:active { transform: translateY(1px); }
+.qp-btn:disabled { opacity: .55; cursor: not-allowed; }
+.qp-btn-ghost { background: transparent; color: var(--qp-teal); border-color: var(--qp-border); }
+.qp-btn-ghost:hover { background: var(--qp-teal-soft); }
+.qp-btn-sm { padding: .25rem .6rem; font-size: .8rem; }
+.qp-btn-danger { background: transparent; color: var(--qp-red); border-color: #f5c2c2; }
+.qp-btn-danger:hover { background: #fdecec; }
+
+.qp-badge { display: inline-block; padding: .2rem .6rem; border-radius: 999px; font-size: .75rem; font-weight: 700; text-transform: capitalize; }
+.qp-badge-waiting { background: #fff4de; color: #b45309; }
+.qp-badge-called { background: var(--qp-teal-soft); color: var(--qp-teal); }
+.qp-badge-completed { background: #e7f6ec; color: var(--qp-green); }
+
+/* Toasts */
+.qp-toasts { position: fixed; right: 1rem; bottom: 1rem; z-index: 50; display: flex; flex-direction: column; gap: .5rem; max-width: 22rem; }
+.qp-toast { background: var(--qp-card); border-left: 4px solid var(--qp-teal); border-radius: .5rem; padding: .75rem 1rem; box-shadow: 0 .5rem 1.5rem rgba(0, 0, 0, .15); font-size: .9rem; animation: qp-slide .25s ease-out; }
+.qp-toast.is-error { border-left-color: var(--qp-red); }
+@keyframes qp-slide { from { transform: translateY(1rem); opacity: 0; } }
