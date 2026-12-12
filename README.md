@@ -14,9 +14,10 @@ Also: [launcher](docs/screenshots/launcher.jpg), [doctor console on a phone](doc
 
 Hosted on Render's free plan (a Node server is needed for the JSON store and WebSocket, so GitHub Pages can't run it):
 
-- After about 15 minutes without visitors the server sleeps. The first visit then takes up to a minute to load.
-- Render's free disk is temporary, so registered patients are cleared whenever the server restarts or sleeps. Locally, `data/appointments.json` keeps them.
-- The service sets `TZ=Asia/Kolkata`, so appointment numbers restart at Indian midnight.
+- **Always on:** free Render services sleep after 15 minutes without visitors. An UptimeRobot monitor requests `/api/queue` every 5 minutes to keep it awake (this fits in Render's 750 free hours a month). If it ever does sleep, the first visit takes up to a minute.
+- **Sample patients:** the hosted copy runs with `DEMO_SEED=on`. Whenever today's queue is empty, it is refilled with 10 sample patients (`server/queue/demo.js`), so visitors always see a working queue. Locally this is off.
+- **Temporary disk:** Render's free disk resets when the server restarts, so patients you add there do not last. Locally, `data/appointments.json` keeps them.
+- **Time zone:** the service sets `TZ=Asia/Kolkata`, so appointment numbers restart at Indian midnight.
 
 ## Run it
 
@@ -25,7 +26,7 @@ Requires Node.js 20.6+ and npm.
 ```bash
 npm install
 npm start          # http://localhost:3000
-npm test           # 7 tests: rules + a full server/WebSocket run
+npm test           # 9 tests: rules, demo data and a full server/WebSocket run
 ```
 
 | URL | Screen |
@@ -96,7 +97,7 @@ Writes are queued one at a time (`oneAtATime` in `service.js`), because the gene
 api/input/api.json          source of truth for the CRUD API
 api/generate.js             runs json-api-builder-create-endpoints
 server/api/v1/appointments  generated code (do not edit)
-server/queue/               rules.js (pure), service.js, routes.js
+server/queue/               rules.js (pure), service.js, routes.js, demo.js (hosted demo data)
 server/realtime/hub.js      WebSocket hub
 server/app.js               Hono app, static files, /vendor whitelist
 public/doctor/, public/display/

@@ -10,6 +10,7 @@ import appointmentEndpoints from "../api/v1/appointments/end-points.js";
 import {
   STATUS, QueueError, dayKey, validatePatient, nextToken, assertAllowed, buildSnapshot
 } from "./rules.js";
+import { demoEnabled, sampleDay } from "./demo.js";
 
 export const CRUD_BASE = "/api/v1/appointments";
 export const crud = new Hono().route(CRUD_BASE, appointmentEndpoints);
@@ -49,9 +50,20 @@ async function findToday(id) {
 const now = () => new Date().toISOString();
 const announce = (row) => ({ id: row.id, token: row.token, name: row.name, at: now() });
 
+// Demo mode only: refill an empty day with sample patients (see demo.js).
+const fillDemoDay = () => oneAtATime(async () => {
+  const day = dayKey();
+  if ((await listAll()).some((row) => row.day === day)) return;
+  for (const row of sampleDay(day)) await create(row);
+});
+
 export async function getState() {
   const day = dayKey();
-  const rows = await listAll();
+  let rows = await listAll();
+  if (demoEnabled() && !rows.some((row) => row.day === day)) {
+    await fillDemoDay();
+    rows = await listAll();
+  }
   return {
     ...buildSnapshot(rows, day),
     appointments: rows.filter((row) => row.day === day).sort((a, b) => a.token - b.token)
