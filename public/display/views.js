@@ -37,12 +37,9 @@ export function tokenList(rows, emptyText, { privacy, showStatus = false }) {
   ])));
 }
 
-export function ticker({ counts, avgWaitMin }) {
-  const parts = [
-    `${counts.waiting} waiting`,
-    `${counts.completed} completed today`,
-    avgWaitMin === null ? null : `average wait ${avgWaitMin} min`,
-    "Please keep your token number ready"
-  ].filter(Boolean);
-  return el("p", { textContent: parts.join("  •  ") });
+// Patient-facing only: how many are still waiting helps people plan.
+// Clinic metrics (completed count, average wait) stay on the doctor console.
+export function ticker({ counts }) {
+  const waiting = counts.waiting === 1 ? "1 patient waiting" : `${counts.waiting} patients waiting`;
+  return el("p", { textContent: `${waiting}  •  Please keep your token number ready` });
 }
