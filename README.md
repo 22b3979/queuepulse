@@ -8,6 +8,16 @@ A small clinic queue system built on **KeshavSoft libraries**. The doctor regist
 
 Also: [launcher](docs/screenshots/launcher.jpg), [doctor console on a phone](docs/screenshots/doctor-mobile.jpg).
 
+## Live demo
+
+**https://queuepulse-t5hg.onrender.com**: open [`/doctor/`](https://queuepulse-t5hg.onrender.com/doctor/) and [`/display/`](https://queuepulse-t5hg.onrender.com/display/) in two tabs or on two devices.
+
+Hosted on Render's free plan (a Node server is needed for the JSON store and WebSocket, so GitHub Pages can't run it):
+
+- After about 15 minutes without visitors the server sleeps. The first visit then takes up to a minute to load.
+- Render's free disk is temporary, so registered patients are cleared whenever the server restarts or sleeps. Locally, `data/appointments.json` keeps them.
+- The service sets `TZ=Asia/Kolkata`, so appointment numbers restart at Indian midnight.
+
 ## Run it
 
 Requires Node.js 20.6+ and npm.
