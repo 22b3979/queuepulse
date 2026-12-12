@@ -1,0 +1,5 @@
+[
+  { "event": "click", "selector": "#start-display", "action": "startDisplay" },
+  { "event": "click", "selector": "#sound-toggle", "action": "toggleSound" },
+  { "event": "click", "selector": "#fullscreen", "action": "toggleFullscreen" }
+]

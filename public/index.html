@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QueuePulse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <style>
+    .qp-home { min-height: 100vh; display: grid; place-items: center; padding: 2rem 1rem; }
+    .qp-home-box { width: 100%; max-width: 46rem; text-align: center; }
+    .qp-home-box .qp-brand { font-size: 2.4rem; }
+    .qp-home-box .qp-brand svg { width: 2.6rem; height: 2.6rem; }
+    .qp-home-box > p { color: var(--qp-muted); margin: .5rem 0 2rem; font-size: 1.05rem; }
+    .qp-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; text-align: left; }
+    .qp-choice { display: flex; flex-direction: column; gap: .4rem; color: inherit; text-decoration: none; border-top: 4px solid var(--qp-teal); transition: transform .15s; }
+    .qp-choice:hover { transform: translateY(-3px); }
+    .qp-choice.is-display { border-top-color: var(--qp-amber); }
+    .qp-choice strong { font-size: 1.2rem; }
+    .qp-choice span { color: var(--qp-muted); font-size: .95rem; line-height: 1.45; }
+    .qp-choice em { font-style: normal; color: var(--qp-teal); font-weight: 800; margin-top: .4rem; }
+    .qp-tip { margin-top: 1.5rem; font-size: .85rem; color: var(--qp-muted); }
+    @media (max-width: 575.98px) { .qp-choices { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="qp-home">
+    <div class="qp-home-box">
+      <span class="qp-brand">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l3-8 6 16 3-8h4"/></svg>
+        <span>Queue<b>Pulse</b></span>
+      </span>
+      <p>Appointment registration and live calling for a clinic. Open each screen on its own device or tab.</p>
+      <div class="qp-choices">
+        <a class="qp-card qp-choice" href="/doctor/">
+          <strong>Doctor console</strong>
+          <span>Register patients, issue appointment numbers, call, recall and complete appointments.</span>
+          <em>Open console →</em>
+        </a>
+        <a class="qp-card qp-choice is-display" href="/display/">
+          <strong>Waiting-room display</strong>
+          <span>Shows the token being served with a chime and voice announcement. Open as many screens as you like.</span>
+          <em>Open display →</em>
+        </a>
+      </div>
+      <p class="qp-tip">Tip: add <code>?privacy=on</code> to the display URL to show "Ravi K." instead of full names.</p>
+    </div>
+  </main>
+</body>
+</html>

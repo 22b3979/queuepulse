@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QueuePulse Display</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="./display.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "@keshavsoft/json-to-dom": "/vendor/json-to-dom/index.js",
+      "@keshavsoft/json-to-tag": "/vendor/json-to-tag/index.js",
+      "spec-to-dom": "/vendor/spec-to-dom/index.js",
+      "json-traversal": "/vendor/json-traversal/index.js",
+      "dom-primitive-bindings": "/vendor/dom-primitive-bindings/v7/index.js",
+      "ws-primitive-bindings": "/vendor/ws-primitive-bindings/index.js"
+    }
+  }
+  </script>
+  <script type="module" src="./index.js"></script>
+</head>
+<body class="is-offline">
+  <div id="display-app" class="qp-display">
+    <header class="qp-display-top">
+      <span class="qp-brand">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l3-8 6 16 3-8h4"/></svg>
+        <span>Queue<b>Pulse</b></span>
+      </span>
+      <div class="qp-display-tools">
+        <span id="clock" class="qp-clock"></span>
+        <span id="live-status" class="qp-status" role="status">Connecting…</span>
+        <button id="sound-toggle" class="qp-chip" type="button">🔊 Sound on</button>
+        <button id="fullscreen" class="qp-chip" type="button">⛶ Full screen</button>
+      </div>
+    </header>
+
+    <main class="qp-display-main">
+      <section id="now" class="qp-now" aria-live="assertive" aria-atomic="true"></section>
+      <aside class="qp-side">
+        <section class="qp-panel">
+          <h2>Up next</h2>
+          <div id="up-next"></div>
+        </section>
+        <section class="qp-panel">
+          <h2>Recently called</h2>
+          <div id="recent"></div>
+        </section>
+      </aside>
+    </main>
+
+    <footer id="ticker" class="qp-ticker"></footer>
+
+    <div id="start-overlay" class="qp-overlay">
+      <div class="qp-overlay-box">
+        <span class="qp-brand"><span>Queue<b>Pulse</b></span></span>
+        <p>Waiting-room display. Click once so the browser allows the call chime and voice announcements.</p>
+        <button id="start-display" class="qp-btn" type="button">Start display</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
